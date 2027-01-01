@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.2] - 2027-01-01
+
+Security update: the package can no longer be installed with versions of its direct dependencies that have a known
+security advisory. The code, the configuration and the public API are unchanged.
+
+### Security
+- `guzzlehttp/psr7` is required as `^2.13.4 || ^3.0` (was `^2.9 || ^3.0`) and `symfony/cache` as
+  `^7.4.27 || ~8.1.15 || ^8.2.2` (was `^7.4 || ^8.0`), the first releases that fix the advisories published up to this
+  date. Symfony 8.0 is end of life and no longer accepted.
+- The package does not restrict Laravel beyond `^13.0`. Laravel releases before 13.46.0 have known advisories: update
+  the framework and run `composer audit` in the application.
+
+### Changed
+- The development dependency `laravel/pint` is required as `^1.32.2`, which fixes an advisory.
+
 ## [0.2.1] - 2026-11-14
 
 Supply-chain hardening; no change to the package's code or public API.
@@ -56,7 +71,8 @@ decisions in [ADR-0001–0008](docs/adr/).
 - An "Html Translator" section in `php artisan about`: versions, default provider, driver, model, cache store and log channel.
 - README with tested examples (every runnable snippet runs in the test suite), Laravel Boost guidelines and integration tests against the real APIs (`composer test:integration`).
 
-[Unreleased]: https://github.com/mtubis/html-translator-laravel/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/mtubis/html-translator-laravel/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/mtubis/html-translator-laravel/releases/tag/v0.2.2
 [0.2.1]: https://github.com/mtubis/html-translator-laravel/releases/tag/v0.2.1
 [0.2.0]: https://github.com/mtubis/html-translator-laravel/releases/tag/v0.2.0
 [0.1.0]: https://github.com/mtubis/html-translator-laravel/releases/tag/v0.1.0
