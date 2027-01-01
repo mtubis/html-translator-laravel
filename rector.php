@@ -16,7 +16,6 @@ return RectorConfig::configure()
         codeQuality: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
         phpunitCodeQuality: true,
     )
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
